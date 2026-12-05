@@ -103,6 +103,79 @@
     }
   }
 
+  function escapeDirectoryText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
+
+  // Display approved bookings in the directory.
+  function renderBookedDirectory(data) {
+    const list = document.getElementById("booked-exhibitors-list");
+    const count = document.getElementById("booked-exhibitor-count");
+
+    if (!list || !count) return;
+
+    const booked = data
+      .filter(stand => stand.status === "booked")
+      .sort((a, b) =>
+        Number(a.stand_number) - Number(b.stand_number)
+      );
+
+    count.textContent = booked.length +
+      (booked.length === 1 ? " exhibitor" : " exhibitors");
+
+    if (booked.length === 0) {
+      list.innerHTML =
+        '<p class="directory-empty">No exhibitors have booked yet.</p>';
+      return;
+    }
+
+    list.innerHTML = booked.map(stand => {
+      const number = Number(stand.stand_number);
+      const organisation = escapeDirectoryText(
+        stand.organisation_name || "Organisation not provided"
+      );
+
+      return `
+        <button
+          type="button"
+          class="booked-exhibitor-row"
+          data-stand-number="${number}"
+        >
+          <span class="directory-stand-number">
+            Stand ${number}
+          </span>
+
+          <span class="directory-organisation">
+            ${organisation}
+          </span>
+
+          <span class="directory-status">Booked</span>
+        </button>
+      `;
+    }).join("");
+  }
+
+  function highlightElement(element) {
+    if (!element) return;
+
+    element.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    element.classList.add("directory-highlight");
+
+    setTimeout(() => {
+      element.classList.remove("directory-highlight");
+    }, 2000);
+  }
+
   async function loadStandStatuses() {
     try {
       const response = await fetch(
@@ -118,6 +191,8 @@
 
       const data = await response.json();
 
+      renderBookedDirectory(data);
+
       data.forEach(stand => {
         const number = Number(stand.stand_number);
         const button = buttons[number];
@@ -127,16 +202,23 @@
         const status = stand.status || "available";
         const organisation = stand.organisation_name || "";
 
-        button.classList.remove("available", "held", "pending", "booked");
-        button.classList.add(status);
+        button.classList.remove(
+          "available",
+          "held",
+          "pending",
+          "booked"
+        );
 
+        button.classList.add(status);
         button.replaceChildren();
 
+        // Stand number.
         const numberLabel = document.createElement("span");
         numberLabel.className = "booking-stand-number";
         numberLabel.textContent = number;
         button.appendChild(numberLabel);
 
+        // Organisation name inside booked stands.
         if (status === "booked" && organisation) {
           const organisationLabel = document.createElement("span");
           organisationLabel.className = "booking-stand-organisation";
@@ -148,7 +230,8 @@
           ? " - " + organisation
           : "";
 
-        button.title = "Stand " + number + " - " + status + organisationText;
+        button.title =
+          "Stand " + number + " - " + status + organisationText;
 
         button.setAttribute(
           "aria-label",
@@ -226,7 +309,8 @@
       return;
     }
 
-    const remaining = new Date(hold.expiresAt).getTime() - Date.now();
+    const remaining =
+      new Date(hold.expiresAt).getTime() - Date.now();
 
     const countdown = document.getElementById("booking-countdown");
     const message = document.getElementById("booking-form-message");
@@ -340,11 +424,20 @@
       return;
     }
 
-    const organisation = document.getElementById("booking-organisation").value.trim();
-    const contact = document.getElementById("booking-contact").value.trim();
-    const email = document.getElementById("booking-email").value.trim();
-    const phone = document.getElementById("booking-phone").value.trim();
-    const comments = document.getElementById("booking-comments").value.trim();
+    const organisation =
+      document.getElementById("booking-organisation").value.trim();
+
+    const contact =
+      document.getElementById("booking-contact").value.trim();
+
+    const email =
+      document.getElementById("booking-email").value.trim();
+
+    const phone =
+      document.getElementById("booking-phone").value.trim();
+
+    const comments =
+      document.getElementById("booking-comments").value.trim();
 
     submitting = true;
     submitButton.disabled = true;
@@ -421,13 +514,35 @@
         button.textContent = stand.id;
         button.title = "Stand " + stand.id;
 
-        button.style.left = (stand.x / IMAGE_WIDTH * 100) + "%";
-        button.style.top = (stand.y / IMAGE_HEIGHT * 100) + "%";
-        button.style.width = (stand.w / IMAGE_WIDTH * 100) + "%";
-        button.style.height = (stand.h / IMAGE_HEIGHT * 100) + "%";
+        button.style.left =
+          (stand.x / IMAGE_WIDTH * 100) + "%";
+
+        button.style.top =
+          (stand.y / IMAGE_HEIGHT * 100) + "%";
+
+        button.style.width =
+          (stand.w / IMAGE_WIDTH * 100) + "%";
+
+        button.style.height =
+          (stand.h / IMAGE_HEIGHT * 100) + "%";
 
         button.addEventListener("click", function (event) {
           event.stopPropagation();
+
+          // Clicking a booked stand highlights its directory entry.
+          if (button.classList.contains("booked")) {
+            const entry = document.querySelector(
+              '.booked-exhibitor-row[data-stand-number="' +
+              stand.id + '"]'
+            );
+
+            if (entry) {
+              highlightElement(entry);
+            }
+
+            return;
+          }
+
           holdStand(stand, button);
         });
 
@@ -448,6 +563,26 @@
       modal.addEventListener("click", function (event) {
         if (event.target === modal) closeBookingForm();
       });
+
+      // Clicking a directory entry highlights its floorplan stand.
+      const directory = document.getElementById("booked-exhibitors-list");
+
+      if (directory) {
+        directory.addEventListener("click", function (event) {
+          const entry = event.target.closest(
+            ".booked-exhibitor-row"
+          );
+
+          if (!entry) return;
+
+          const number = Number(entry.dataset.standNumber);
+          const standButton = buttons[number];
+
+          if (standButton) {
+            highlightElement(standButton);
+          }
+        });
+      }
 
       loadStandStatuses();
 
