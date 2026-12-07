@@ -3,12 +3,11 @@
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_FExLHMq3TzSW-l_ObxRpVA_PU-PIOin";
 
-  // Dimensions of the new floorplan image
+  // Dimensions of the floorplan used to measure the stand positions
   const IMAGE_WIDTH = 1829;
   const IMAGE_HEIGHT = 1944;
 
-  // All stand positions are measured from the new floorplan.
-  // x/y = top-left position; w/h = width and height.
+  // Stand positions: x/y = top-left, w/h = width and height
   const stands = [
     // Bottom row
     {id:"7",x:257,y:1818,w:60,h:42},
@@ -86,7 +85,7 @@
     {id:"59",x:1455,y:1818,w:60,h:42},
     {id:"58",x:1515,y:1818,w:60,h:42},
 
-    // C stands - red containers inside exhibition areas
+    // C stands
     {id:"C1",x:349,y:430,w:50,h:122},
     {id:"C2",x:633,y:430,w:50,h:122},
     {id:"C3",x:445,y:672,w:125,h:50},
@@ -102,7 +101,7 @@
     {id:"C13",x:1075,y:922,w:50,h:123},
     {id:"C14",x:1364,y:1120,w:123,h:50},
 
-    // P stands - light-green boxes
+    // P stands
     {id:"P1",x:280,y:1458,w:123,h:62},
     {id:"P2",x:591,y:1399,w:122,h:61},
     {id:"P3",x:530,y:1700,w:122,h:62},
@@ -136,7 +135,7 @@
     }
   }
 
-  // Retrieve stand statuses from Supabase
+  // Load stand statuses from Supabase
   async function loadStandStatuses() {
     try {
       const response = await fetch(
@@ -153,7 +152,6 @@
       const data = await response.json();
 
       data.forEach(stand => {
-        // Keep IDs as strings so C1 and P1 work as well as 1-64
         const number = String(stand.stand_number);
         const button = buttons[number];
 
@@ -164,7 +162,6 @@
 
         button.classList.remove("available", "held", "pending", "booked");
         button.classList.add(status);
-
         button.replaceChildren();
 
         const numberLabel = document.createElement("span");
@@ -212,7 +209,6 @@
     }
   }
 
-  // Open the booking form for a temporarily held stand
   function openBookingForm(standNumber) {
     const hold = activeHolds[standNumber];
 
@@ -252,7 +248,6 @@
     countdownTimer = setInterval(updateCountdown, 1000);
   }
 
-  // Update the 10-minute hold countdown
   function updateCountdown() {
     if (selectedStand === null) return;
 
@@ -348,7 +343,6 @@
       button.title = "Stand " + stand.id + " - Temporarily held";
 
       await loadStandStatuses();
-
       openBookingForm(stand.id);
 
     } catch (error) {
@@ -361,7 +355,7 @@
     }
   }
 
-  // Submit the booking request
+  // Submit booking request
   async function submitBooking(event) {
     event.preventDefault();
 
@@ -443,7 +437,7 @@
     }
   }
 
-  // Create the stand buttons on the floorplan
+  // Create stand buttons on the floorplan
   function initialise() {
     const wrapper = document.getElementById("floorplan-wrapper");
     const overlay = document.getElementById("all-stands-overlay");
