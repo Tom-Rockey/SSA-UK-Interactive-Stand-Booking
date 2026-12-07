@@ -1,27 +1,3 @@
-// TESTING VERSION CONFIRMATION
-document.addEventListener('DOMContentLoaded', function () {
-  const label = document.createElement('div');
-
-  label.textContent = 'TESTING VERSION LOADED';
-  label.style.cssText = `
-    background: #d93025;
-    color: white;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: bold;
-    text-align: center;
-    margin: 5px 0;
-    border-radius: 4px;
-  `;
-
-  const wrapper = document.getElementById('floorplan-wrapper');
-
-  if (wrapper) {
-    wrapper.parentNode.insertBefore(label, wrapper);
-  } else {
-    document.body.appendChild(label);
-  }
-});
 
 (function () {
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
