@@ -1,39 +1,27 @@
 // TESTING VERSION CONFIRMATION
-(function () {
-  function showTestingVersion() {
-    const badge = document.createElement('div');
+document.addEventListener('DOMContentLoaded', function () {
+  const label = document.createElement('div');
 
-    badge.id = 'stand-booking-testing-indicator';
-    badge.textContent = 'TESTING VERSION LOADED';
+  label.textContent = 'TESTING VERSION LOADED';
+  label.style.cssText = `
+    background: #d93025;
+    color: white;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    margin: 5px 0;
+    border-radius: 4px;
+  `;
 
-    badge.style.cssText = `
-      position: fixed;
-      top: 10px;
-      right: 10px;
-      z-index: 999999;
-      background: #d93025;
-      color: white;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: bold;
-      font-family: Arial, sans-serif;
-      border-radius: 5px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    `;
+  const wrapper = document.getElementById('floorplan-wrapper');
 
-    document.body.appendChild(badge);
-  }
-
-  if (document.body) {
-    showTestingVersion();
+  if (wrapper) {
+    wrapper.parentNode.insertBefore(label, wrapper);
   } else {
-    document.addEventListener('DOMContentLoaded', showTestingVersion);
+    document.body.appendChild(label);
   }
-})();
-
-
-
-
+});
 
 (function () {
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
