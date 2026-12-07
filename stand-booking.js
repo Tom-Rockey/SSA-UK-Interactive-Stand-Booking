@@ -1,3 +1,36 @@
+// TESTING VERSION CONFIRMATION
+(function () {
+  function showTestingVersion() {
+    const badge = document.createElement('div');
+
+    badge.id = 'stand-booking-testing-indicator';
+    badge.textContent = 'TESTING VERSION LOADED';
+
+    badge.style.cssText = `
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 999999;
+      background: #d93025;
+      color: white;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: bold;
+      font-family: Arial, sans-serif;
+      border-radius: 5px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    `;
+
+    document.body.appendChild(badge);
+  }
+
+  if (document.body) {
+    showTestingVersion();
+  } else {
+    document.addEventListener('DOMContentLoaded', showTestingVersion);
+  }
+})();
+
 
 (function () {
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
