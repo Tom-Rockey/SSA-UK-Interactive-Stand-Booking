@@ -3,80 +3,113 @@
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_FExLHMq3TzSW-l_ObxRpVA_PU-PIOin";
 
-  const IMAGE_WIDTH = 1878;
-  const IMAGE_HEIGHT = 1978;
+  // Dimensions of the new floorplan image
+  const IMAGE_WIDTH = 1829;
+  const IMAGE_HEIGHT = 1944;
 
+  // All stand positions are measured from the new floorplan.
+  // x/y = top-left position; w/h = width and height.
   const stands = [
-    {id:7,x:264,y:1850,w:62,h:43},
-    {id:6,x:326,y:1850,w:62,h:43},
-    {id:5,x:388,y:1850,w:62,h:43},
-    {id:4,x:450,y:1850,w:62,h:43},
-    {id:3,x:512,y:1850,w:62,h:43},
-    {id:2,x:574,y:1850,w:62,h:43},
-    {id:1,x:636,y:1850,w:62,h:43},
+    // Bottom row
+    {id:"7",x:257,y:1818,w:60,h:42},
+    {id:"6",x:317,y:1818,w:60,h:42},
+    {id:"5",x:378,y:1818,w:60,h:42},
+    {id:"4",x:438,y:1818,w:60,h:42},
+    {id:"3",x:499,y:1818,w:60,h:42},
+    {id:"2",x:559,y:1818,w:60,h:42},
+    {id:"1",x:619,y:1818,w:60,h:42},
 
-    {id:25,x:133,y:694,w:44,h:62},
-    {id:24,x:133,y:756,w:44,h:62},
-    {id:23,x:133,y:818,w:44,h:62},
-    {id:22,x:133,y:880,w:44,h:62},
-    {id:21,x:133,y:942,w:44,h:62},
-    {id:20,x:133,y:1004,w:44,h:62},
-    {id:19,x:133,y:1066,w:44,h:62},
-    {id:18,x:133,y:1128,w:44,h:62},
-    {id:17,x:133,y:1190,w:44,h:62},
-    {id:16,x:133,y:1252,w:44,h:62},
-    {id:15,x:133,y:1314,w:44,h:62},
-    {id:14,x:133,y:1376,w:44,h:62},
-    {id:13,x:133,y:1438,w:44,h:62},
-    {id:12,x:133,y:1500,w:44,h:62},
-    {id:11,x:133,y:1562,w:44,h:62},
-    {id:10,x:133,y:1624,w:44,h:62},
-    {id:9,x:133,y:1686,w:44,h:62},
-    {id:8,x:133,y:1748,w:44,h:62},
+    // Left-hand stands
+    {id:"25",x:130,y:682,w:43,h:61},
+    {id:"24",x:130,y:743,w:43,h:61},
+    {id:"23",x:130,y:804,w:43,h:61},
+    {id:"22",x:130,y:865,w:43,h:61},
+    {id:"21",x:130,y:926,w:43,h:61},
+    {id:"20",x:130,y:987,w:43,h:61},
+    {id:"19",x:130,y:1048,w:43,h:61},
+    {id:"18",x:130,y:1109,w:43,h:61},
+    {id:"17",x:130,y:1170,w:43,h:61},
+    {id:"16",x:130,y:1230,w:43,h:61},
+    {id:"15",x:130,y:1291,w:43,h:61},
+    {id:"14",x:130,y:1352,w:43,h:61},
+    {id:"13",x:130,y:1413,w:43,h:61},
+    {id:"12",x:130,y:1474,w:43,h:61},
+    {id:"11",x:130,y:1535,w:43,h:61},
+    {id:"10",x:130,y:1596,w:43,h:61},
+    {id:"9",x:130,y:1657,w:43,h:61},
+    {id:"8",x:130,y:1718,w:43,h:61},
 
-    {id:26,x:841,y:1164,w:43,h:62},
-    {id:27,x:841,y:1226,w:43,h:62},
-    {id:28,x:841,y:1411,w:43,h:62},
-    {id:29,x:841,y:1473,w:43,h:62},
-    {id:30,x:841,y:1656,w:43,h:62},
-    {id:31,x:841,y:1718,w:43,h:62},
-    {id:32,x:841,y:1780,w:43,h:62},
+    // Central-left stands
+    {id:"26",x:819,y:1144,w:42,h:61},
+    {id:"27",x:819,y:1205,w:42,h:61},
+    {id:"28",x:819,y:1387,w:42,h:61},
+    {id:"29",x:819,y:1448,w:42,h:61},
+    {id:"30",x:819,y:1628,w:42,h:61},
+    {id:"31",x:819,y:1688,w:42,h:61},
+    {id:"32",x:819,y:1749,w:42,h:61},
 
-    {id:33,x:948,y:1780,w:44,h:62},
-    {id:34,x:948,y:1718,w:44,h:62},
-    {id:35,x:948,y:1656,w:44,h:62},
-    {id:36,x:948,y:1473,w:44,h:62},
-    {id:37,x:948,y:1411,w:44,h:62},
-    {id:38,x:948,y:1226,w:44,h:62},
-    {id:39,x:948,y:1164,w:44,h:62},
+    // Central-right stands
+    {id:"33",x:923,y:1749,w:43,h:61},
+    {id:"34",x:923,y:1688,w:43,h:61},
+    {id:"35",x:923,y:1628,w:43,h:61},
+    {id:"36",x:923,y:1448,w:43,h:61},
+    {id:"37",x:923,y:1387,w:43,h:61},
+    {id:"38",x:923,y:1205,w:43,h:61},
+    {id:"39",x:923,y:1144,w:43,h:61},
+    {id:"40",x:923,y:963,w:43,h:61},
+    {id:"41",x:923,y:902,w:43,h:61},
+    {id:"42",x:923,y:841,w:43,h:61},
+    {id:"43",x:923,y:780,w:43,h:61},
 
-    {id:40,x:948,y:980,w:44,h:62},
-    {id:41,x:948,y:918,w:44,h:62},
-    {id:42,x:948,y:856,w:44,h:62},
-    {id:43,x:948,y:794,w:44,h:62},
+    // Right-hand stands
+    {id:"44",x:1618,y:597,w:42,h:61},
+    {id:"45",x:1618,y:658,w:42,h:61},
+    {id:"46",x:1618,y:718,w:42,h:61},
+    {id:"47",x:1618,y:997,w:42,h:61},
+    {id:"48",x:1618,y:1058,w:42,h:61},
+    {id:"49",x:1618,y:1118,w:42,h:61},
+    {id:"50",x:1618,y:1179,w:42,h:61},
+    {id:"51",x:1618,y:1240,w:42,h:61},
+    {id:"52",x:1618,y:1351,w:42,h:61},
+    {id:"53",x:1618,y:1412,w:42,h:61},
+    {id:"54",x:1618,y:1473,w:42,h:61},
+    {id:"55",x:1618,y:1534,w:42,h:61},
+    {id:"56",x:1618,y:1595,w:42,h:61},
+    {id:"57",x:1618,y:1656,w:42,h:61},
 
-    {id:44,x:1661,y:607,w:43,h:62},
-    {id:45,x:1661,y:669,w:43,h:62},
-    {id:46,x:1661,y:731,w:43,h:62},
-    {id:47,x:1661,y:1014,w:43,h:62},
-    {id:48,x:1661,y:1076,w:43,h:62},
-    {id:49,x:1661,y:1138,w:43,h:62},
-    {id:50,x:1661,y:1200,w:43,h:62},
-    {id:51,x:1661,y:1262,w:43,h:62},
-    {id:52,x:1661,y:1375,w:43,h:62},
-    {id:53,x:1661,y:1437,w:43,h:62},
-    {id:54,x:1661,y:1499,w:43,h:62},
-    {id:55,x:1661,y:1561,w:43,h:62},
-    {id:56,x:1661,y:1623,w:43,h:62},
-    {id:57,x:1661,y:1685,w:43,h:62},
+    // Bottom-right row
+    {id:"64",x:1153,y:1818,w:60,h:42},
+    {id:"63",x:1213,y:1818,w:60,h:42},
+    {id:"62",x:1274,y:1818,w:60,h:42},
+    {id:"61",x:1334,y:1818,w:60,h:42},
+    {id:"60",x:1395,y:1818,w:60,h:42},
+    {id:"59",x:1455,y:1818,w:60,h:42},
+    {id:"58",x:1515,y:1818,w:60,h:42},
 
-    {id:64,x:1184,y:1850,w:62,h:43},
-    {id:63,x:1246,y:1850,w:62,h:43},
-    {id:62,x:1308,y:1850,w:62,h:43},
-    {id:61,x:1370,y:1850,w:62,h:43},
-    {id:60,x:1432,y:1850,w:62,h:43},
-    {id:59,x:1494,y:1850,w:62,h:43},
-    {id:58,x:1556,y:1850,w:62,h:43}
+    // C stands - red containers inside exhibition areas
+    {id:"C1",x:349,y:430,w:50,h:122},
+    {id:"C2",x:633,y:430,w:50,h:122},
+    {id:"C3",x:445,y:672,w:125,h:50},
+    {id:"C4",x:273,y:638,w:50,h:122},
+    {id:"C5",x:271,y:925,w:50,h:122},
+    {id:"C6",x:479,y:835,w:50,h:123},
+    {id:"C7",x:448,y:1082,w:123,h:50},
+    {id:"C8",x:735,y:911,w:50,h:122},
+    {id:"C9",x:727,y:646,w:50,h:123},
+    {id:"C10",x:1038,y:673,w:50,h:123},
+    {id:"C11",x:1260,y:587,w:50,h:123},
+    {id:"C12",x:1471,y:622,w:50,h:123},
+    {id:"C13",x:1075,y:922,w:50,h:123},
+    {id:"C14",x:1364,y:1120,w:123,h:50},
+
+    // P stands - light-green boxes
+    {id:"P1",x:280,y:1458,w:123,h:62},
+    {id:"P2",x:591,y:1399,w:122,h:61},
+    {id:"P3",x:530,y:1700,w:122,h:62},
+    {id:"P4",x:1088,y:1702,w:123,h:62},
+    {id:"P5",x:1384,y:1310,w:122,h:62},
+    {id:"P6",x:1384,y:1415,w:122,h:62},
+    {id:"P7",x:1367,y:1702,w:123,h:62}
   ];
 
   const buttons = {};
@@ -103,6 +136,7 @@
     }
   }
 
+  // Retrieve stand statuses from Supabase
   async function loadStandStatuses() {
     try {
       const response = await fetch(
@@ -119,7 +153,8 @@
       const data = await response.json();
 
       data.forEach(stand => {
-        const number = Number(stand.stand_number);
+        // Keep IDs as strings so C1 and P1 work as well as 1-64
+        const number = String(stand.stand_number);
         const button = buttons[number];
 
         if (!button) return;
@@ -177,6 +212,7 @@
     }
   }
 
+  // Open the booking form for a temporarily held stand
   function openBookingForm(standNumber) {
     const hold = activeHolds[standNumber];
 
@@ -216,6 +252,7 @@
     countdownTimer = setInterval(updateCountdown, 1000);
   }
 
+  // Update the 10-minute hold countdown
   function updateCountdown() {
     if (selectedStand === null) return;
 
@@ -264,6 +301,7 @@
     submitting = false;
   }
 
+  // Temporarily hold a stand
   async function holdStand(stand, button) {
     if (button.classList.contains("held") && activeHolds[stand.id]) {
       openBookingForm(stand.id);
@@ -323,6 +361,7 @@
     }
   }
 
+  // Submit the booking request
   async function submitBooking(event) {
     event.preventDefault();
 
@@ -404,6 +443,7 @@
     }
   }
 
+  // Create the stand buttons on the floorplan
   function initialise() {
     const wrapper = document.getElementById("floorplan-wrapper");
     const overlay = document.getElementById("all-stands-overlay");
@@ -462,6 +502,7 @@
     return true;
   }
 
+  // Wait for the floorplan wrapper if the CMS loads it later
   if (!initialise()) {
     const observer = new MutationObserver(() => {
       if (initialise()) observer.disconnect();
