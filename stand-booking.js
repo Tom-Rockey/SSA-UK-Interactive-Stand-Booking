@@ -36,89 +36,109 @@
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_FExLHMq3TzSW-l_ObxRpVA_PU-PIOin";
 
-  const IMAGE_WIDTH = 1878;
-  const IMAGE_HEIGHT = 1978;
+  // Dimensions of the floorplan used to measure the stand positions
+  const IMAGE_WIDTH = 1829;
+  const IMAGE_HEIGHT = 1944;
 
+  // Stand positions: x/y = top-left, w/h = width and height
   const stands = [
-    {id:7,x:264,y:1850,w:62,h:43},
-    {id:6,x:326,y:1850,w:62,h:43},
-    {id:5,x:388,y:1850,w:62,h:43},
-    {id:4,x:450,y:1850,w:62,h:43},
-    {id:3,x:512,y:1850,w:62,h:43},
-    {id:2,x:574,y:1850,w:62,h:43},
-    {id:1,x:636,y:1850,w:62,h:43},
+    {id:"7",x:252.5,y:1822.5,w:60.7,h:41.0},
+    {id:"6",x:313.2,y:1822.5,w:60.7,h:41.0},
+    {id:"5",x:373.9,y:1822.5,w:60.7,h:41.0},
+    {id:"4",x:434.6,y:1822.5,w:60.7,h:41.0},
+    {id:"3",x:495.4,y:1822.5,w:60.7,h:41.0},
+    {id:"2",x:556.1,y:1822.5,w:60.7,h:41.0},
+    {id:"1",x:616.8,y:1822.5,w:60.7,h:41.0},
+    {id:"64",x:1154.5,y:1822.5,w:60.7,h:41.0},
+    {id:"63",x:1215.2,y:1822.5,w:60.7,h:41.0},
+    {id:"62",x:1275.9,y:1822.5,w:60.7,h:41.0},
+    {id:"61",x:1336.6,y:1822.5,w:60.7,h:41.0},
+    {id:"60",x:1397.4,y:1822.5,w:60.7,h:41.0},
+    {id:"59",x:1458.1,y:1822.5,w:60.7,h:41.0},
+    {id:"58",x:1518.8,y:1822.5,w:60.7,h:41.0},
+    {id:"25",x:124.5,y:689.0,w:40.5,h:60.7},
+    {id:"24",x:124.5,y:749.7,w:40.5,h:60.7},
+    {id:"23",x:124.5,y:810.4,w:40.5,h:60.7},
+    {id:"22",x:124.5,y:871.1,w:40.5,h:60.7},
+    {id:"21",x:124.5,y:931.8,w:40.5,h:60.7},
+    {id:"20",x:124.5,y:992.5,w:40.5,h:60.7},
+    {id:"19",x:124.5,y:1053.2,w:40.5,h:60.7},
+    {id:"18",x:124.5,y:1113.9,w:40.5,h:60.7},
+    {id:"17",x:124.5,y:1174.6,w:40.5,h:60.7},
+    {id:"16",x:124.5,y:1235.2,w:40.5,h:60.7},
+    {id:"15",x:124.5,y:1295.9,w:40.5,h:60.7},
+    {id:"14",x:124.5,y:1356.6,w:40.5,h:60.7},
+    {id:"13",x:124.5,y:1417.3,w:40.5,h:60.7},
+    {id:"12",x:124.5,y:1478.0,w:40.5,h:60.7},
+    {id:"11",x:124.5,y:1538.7,w:40.5,h:60.7},
+    {id:"10",x:124.5,y:1599.4,w:40.5,h:60.7},
+    {id:"9",x:124.5,y:1660.1,w:40.5,h:60.7},
+    {id:"8",x:124.5,y:1720.8,w:40.5,h:60.7},
+    {id:"26",x:818.0,y:1149.5,w:41.0,h:61.0},
+    {id:"27",x:818.0,y:1210.5,w:41.0,h:60.5},
+    {id:"28",x:818.0,y:1392.5,w:41.0,h:61.0},
+    {id:"29",x:818.0,y:1453.5,w:41.0,h:60.0},
+    {id:"30",x:818.0,y:1631.5,w:41.0,h:61.0},
+    {id:"31",x:818.0,y:1692.5,w:41.0,h:61.0},
+    {id:"32",x:818.0,y:1753.5,w:41.0,h:60.0},
+    {id:"33",x:923.5,y:1753.5,w:40.0,h:60.0},
+    {id:"34",x:923.5,y:1692.5,w:40.0,h:61.0},
+    {id:"35",x:923.5,y:1631.5,w:40.0,h:61.0},
+    {id:"36",x:923.5,y:1453.5,w:40.0,h:60.0},
+    {id:"37",x:923.5,y:1392.5,w:40.0,h:61.0},
+    {id:"38",x:923.5,y:1210.5,w:40.0,h:60.5},
+    {id:"39",x:923.5,y:1149.5,w:40.0,h:61.0},
+    {id:"40",x:923.5,y:967.5,w:40.0,h:61.0},
+    {id:"41",x:923.5,y:907.5,w:40.0,h:60.0},
+    {id:"42",x:923.5,y:846.5,w:40.0,h:61.0},
+    {id:"43",x:923.5,y:785.5,w:40.0,h:61.0},
+    {id:"44",x:1621.5,y:604.5,w:41.0,h:61.0},
+    {id:"45",x:1621.5,y:665.5,w:41.0,h:60.0},
+    {id:"46",x:1621.5,y:725.5,w:41.0,h:61.0},
+    {id:"47",x:1621.5,y:1003.5,w:41.0,h:60.0},
+    {id:"48",x:1621.5,y:1063.5,w:41.0,h:61.0},
+    {id:"49",x:1621.5,y:1124.5,w:41.0,h:61.0},
+    {id:"50",x:1621.5,y:1185.5,w:41.0,h:60.0},
+    {id:"51",x:1621.5,y:1245.5,w:41.0,h:61.0},
+    {id:"52",x:1621.5,y:1356.5,w:41.0,h:61.0},
+    {id:"53",x:1621.5,y:1417.5,w:41.0,h:60.0},
+    {id:"54",x:1621.5,y:1477.5,w:41.0,h:61.0},
+    {id:"55",x:1621.5,y:1538.5,w:41.0,h:61.0},
+    {id:"56",x:1621.5,y:1599.5,w:41.0,h:61.0},
+    {id:"57",x:1621.5,y:1660.5,w:41.0,h:60.0},
 
-    {id:25,x:133,y:694,w:44,h:62},
-    {id:24,x:133,y:756,w:44,h:62},
-    {id:23,x:133,y:818,w:44,h:62},
-    {id:22,x:133,y:880,w:44,h:62},
-    {id:21,x:133,y:942,w:44,h:62},
-    {id:20,x:133,y:1004,w:44,h:62},
-    {id:19,x:133,y:1066,w:44,h:62},
-    {id:18,x:133,y:1128,w:44,h:62},
-    {id:17,x:133,y:1190,w:44,h:62},
-    {id:16,x:133,y:1252,w:44,h:62},
-    {id:15,x:133,y:1314,w:44,h:62},
-    {id:14,x:133,y:1376,w:44,h:62},
-    {id:13,x:133,y:1438,w:44,h:62},
-    {id:12,x:133,y:1500,w:44,h:62},
-    {id:11,x:133,y:1562,w:44,h:62},
-    {id:10,x:133,y:1624,w:44,h:62},
-    {id:9,x:133,y:1686,w:44,h:62},
-    {id:8,x:133,y:1748,w:44,h:62},
+    // C stands
+    // C1 removed as Paige mentioned
+    {id:"C3",x:273,y:636,w:48,h:121},
+    {id:"C5",x:270,y:923,w:50,h:121},
+    {id:"C4",x:478,y:831,w:49,h:122},
+    {id:"C6",x:447,y:1077,w:122,h:49},
+    {id:"C7",x:731,y:908,w:50,h:122},
+    {id:"C2",x:723,y:644,w:50,h:122},
+    {id:"C8",x:1256,y:585,w:49,h:121},
+    {id:"C9",x:1035,y:671,w:50,h:122},
+    {id:"C10",x:1466,y:619,w:50,h:122},
+    {id:"C11",x:1070,y:920,w:50,h:121},
+    {id:"C14",x:1359,y:1116,w:122,h:50},
 
-    {id:26,x:841,y:1164,w:43,h:62},
-    {id:27,x:841,y:1226,w:43,h:62},
-    {id:28,x:841,y:1411,w:43,h:62},
-    {id:29,x:841,y:1473,w:43,h:62},
-    {id:30,x:841,y:1656,w:43,h:62},
-    {id:31,x:841,y:1718,w:43,h:62},
-    {id:32,x:841,y:1780,w:43,h:62},
-
-    {id:33,x:948,y:1780,w:44,h:62},
-    {id:34,x:948,y:1718,w:44,h:62},
-    {id:35,x:948,y:1656,w:44,h:62},
-    {id:36,x:948,y:1473,w:44,h:62},
-    {id:37,x:948,y:1411,w:44,h:62},
-    {id:38,x:948,y:1226,w:44,h:62},
-    {id:39,x:948,y:1164,w:44,h:62},
-
-    {id:40,x:948,y:980,w:44,h:62},
-    {id:41,x:948,y:918,w:44,h:62},
-    {id:42,x:948,y:856,w:44,h:62},
-    {id:43,x:948,y:794,w:44,h:62},
-
-    {id:44,x:1661,y:607,w:43,h:62},
-    {id:45,x:1661,y:669,w:43,h:62},
-    {id:46,x:1661,y:731,w:43,h:62},
-    {id:47,x:1661,y:1014,w:43,h:62},
-    {id:48,x:1661,y:1076,w:43,h:62},
-    {id:49,x:1661,y:1138,w:43,h:62},
-    {id:50,x:1661,y:1200,w:43,h:62},
-    {id:51,x:1661,y:1262,w:43,h:62},
-    {id:52,x:1661,y:1375,w:43,h:62},
-    {id:53,x:1661,y:1437,w:43,h:62},
-    {id:54,x:1661,y:1499,w:43,h:62},
-    {id:55,x:1661,y:1561,w:43,h:62},
-    {id:56,x:1661,y:1623,w:43,h:62},
-    {id:57,x:1661,y:1685,w:43,h:62},
-
-    {id:64,x:1184,y:1850,w:62,h:43},
-    {id:63,x:1246,y:1850,w:62,h:43},
-    {id:62,x:1308,y:1850,w:62,h:43},
-    {id:61,x:1370,y:1850,w:62,h:43},
-    {id:60,x:1432,y:1850,w:62,h:43},
-    {id:59,x:1494,y:1850,w:62,h:43},
-    {id:58,x:1556,y:1850,w:62,h:43}
+    // P stands
+    {id:"P1",x:280,y:1453,w:122,h:61},
+    {id:"P2",x:589,y:1394,w:122,h:59},
+    {id:"P3",x:527,y:1696,w:122,h:61},
+    {id:"P4",x:1085,y:1696,w:122,h:62},
+    {id:"P5",x:1379,y:1306,w:122,h:61},
+    {id:"P6",x:1379,y:1412,w:121,h:61},
+    {id:"P7",x:1365,y:1696,w:120,h:61}
   ];
 
   const buttons = {};
-  const activeHolds = {};
 
   let initialised = false;
   let selectedStand = null;
-  let countdownTimer = null;
   let submitting = false;
+
+  // Booked stand hover popup
+  let bookedStandTooltip = null;
 
   function headers(extra) {
     return Object.assign({
@@ -136,6 +156,79 @@
     }
   }
 
+  // Create and display the enlarged booked stand popup
+  function showBookedStandTooltip(button, standNumber, organisation) {
+    if (!organisation) return;
+
+    if (!bookedStandTooltip) {
+      bookedStandTooltip = document.createElement("div");
+      bookedStandTooltip.id = "booked-stand-tooltip";
+
+      Object.assign(bookedStandTooltip.style, {
+        position: "fixed",
+        zIndex: "999999",
+        background: "#ffffff",
+        color: "#202938",
+        padding: "13px 18px",
+        borderRadius: "9px",
+        boxShadow: "0 5px 22px rgba(0,0,0,0.22)",
+        border: "1px solid #dce1e8",
+        fontSize: "17px",
+        fontWeight: "600",
+        lineHeight: "1.4",
+        textAlign: "center",
+        maxWidth: "280px",
+        width: "max-content",
+        pointerEvents: "none",
+        opacity: "0",
+        transform: "translate(-50%, 5px) scale(0.95)",
+        transition: "opacity 0.15s ease, transform 0.15s ease"
+      });
+
+      document.body.appendChild(bookedStandTooltip);
+    }
+
+    bookedStandTooltip.replaceChildren();
+
+    const standLabel = document.createElement("div");
+    standLabel.textContent = "Stand " + standNumber;
+
+    Object.assign(standLabel.style, {
+      fontSize: "12px",
+      fontWeight: "500",
+      color: "#737d8b",
+      marginBottom: "4px"
+    });
+
+    const organisationLabel = document.createElement("div");
+    organisationLabel.textContent = organisation;
+
+    bookedStandTooltip.appendChild(standLabel);
+    bookedStandTooltip.appendChild(organisationLabel);
+
+    const rect = button.getBoundingClientRect();
+
+    bookedStandTooltip.style.left =
+      (rect.left + rect.width / 2) + "px";
+
+    bookedStandTooltip.style.top =
+      Math.max(8, rect.top - 12) + "px";
+
+    bookedStandTooltip.style.transform =
+      "translate(-50%, -100%) scale(1)";
+
+    bookedStandTooltip.style.opacity = "1";
+  }
+
+  function hideBookedStandTooltip() {
+    if (bookedStandTooltip) {
+      bookedStandTooltip.style.opacity = "0";
+      bookedStandTooltip.style.transform =
+        "translate(-50%, -100%) scale(0.95)";
+    }
+  }
+
+  // Load stand statuses from Supabase
   async function loadStandStatuses() {
     try {
       const response = await fetch(
@@ -152,7 +245,7 @@
       const data = await response.json();
 
       data.forEach(stand => {
-        const number = Number(stand.stand_number);
+        const number = String(stand.stand_number);
         const button = buttons[number];
 
         if (!button) return;
@@ -162,7 +255,6 @@
 
         button.classList.remove("available", "held", "pending", "booked");
         button.classList.add(status);
-
         button.replaceChildren();
 
         const numberLabel = document.createElement("span");
@@ -187,14 +279,6 @@
           "aria-label",
           "Stand " + number + " - " + status + organisationText
         );
-
-        if (status !== "held" && activeHolds[number]) {
-          delete activeHolds[number];
-
-          if (selectedStand === number) {
-            closeBookingForm();
-          }
-        }
       });
 
       setMessage(
@@ -210,17 +294,8 @@
     }
   }
 
+  // Open the booking form immediately when an available stand is selected
   function openBookingForm(standNumber) {
-    const hold = activeHolds[standNumber];
-
-    if (!hold || new Date(hold.expiresAt).getTime() <= Date.now()) {
-      alert("Your temporary hold has expired. Please select an available stand again.");
-      delete activeHolds[standNumber];
-      closeBookingForm();
-      loadStandStatuses();
-      return;
-    }
-
     selectedStand = standNumber;
 
     const form = document.getElementById("stand-booking-form");
@@ -242,45 +317,6 @@
       "Complete the form below to submit your booking request to SSA UK.";
 
     modal.style.display = "flex";
-
-    updateCountdown();
-
-    if (countdownTimer) clearInterval(countdownTimer);
-    countdownTimer = setInterval(updateCountdown, 1000);
-  }
-
-  function updateCountdown() {
-    if (selectedStand === null) return;
-
-    const hold = activeHolds[selectedStand];
-
-    if (!hold) {
-      closeBookingForm();
-      return;
-    }
-
-    const remaining = new Date(hold.expiresAt).getTime() - Date.now();
-
-    const countdown = document.getElementById("booking-countdown");
-    const message = document.getElementById("booking-form-message");
-    const submitButton = document.getElementById("submit-stand-booking");
-
-    if (remaining <= 0) {
-      countdown.textContent = "Your hold has expired.";
-      message.textContent = "Please select another available stand.";
-      message.style.color = "red";
-      submitButton.disabled = true;
-      delete activeHolds[selectedStand];
-      return;
-    }
-
-    const minutes = Math.floor(remaining / 60000);
-    const seconds = Math.floor((remaining % 60000) / 1000);
-
-    countdown.textContent =
-      "Your stand is held for " +
-      minutes + ":" + String(seconds).padStart(2, "0") +
-      " minutes.";
   }
 
   function closeBookingForm() {
@@ -288,90 +324,20 @@
 
     if (modal) modal.style.display = "none";
 
-    if (countdownTimer) {
-      clearInterval(countdownTimer);
-      countdownTimer = null;
-    }
-
     selectedStand = null;
     submitting = false;
   }
 
-  async function holdStand(stand, button) {
-    if (button.classList.contains("held") && activeHolds[stand.id]) {
-      openBookingForm(stand.id);
-      return;
-    }
-
-    if (!button.classList.contains("available")) return;
-
-    button.disabled = true;
-    button.textContent = "...";
-
-    try {
-      const response = await fetch(
-        PROJECT_URL + "/rest/v1/rpc/hold_stand",
-        {
-          method: "POST",
-          headers: headers({ "Content-Type": "application/json" }),
-          body: JSON.stringify({
-            p_stand_number: String(stand.id)
-          })
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Could not reserve this stand.");
-      }
-
-      if (!data || data.length === 0) {
-        alert("Sorry, this stand is no longer available. Please choose another.");
-        await loadStandStatuses();
-        return;
-      }
-
-      activeHolds[stand.id] = {
-        token: data[0].hold_token,
-        expiresAt: data[0].hold_expires_at
-      };
-
-      button.classList.remove("available");
-      button.classList.add("held");
-      button.textContent = stand.id;
-      button.title = "Stand " + stand.id + " - Temporarily held";
-
-      await loadStandStatuses();
-
-      openBookingForm(stand.id);
-
-    } catch (error) {
-      console.error("Stand reservation error:", error);
-      alert("We couldn't reserve this stand: " + error.message);
-      await loadStandStatuses();
-
-    } finally {
-      button.disabled = false;
-    }
-  }
-
+  // Submit booking request directly without a temporary hold
   async function submitBooking(event) {
     event.preventDefault();
 
     if (submitting || selectedStand === null) return;
 
     const standNumber = selectedStand;
-    const hold = activeHolds[standNumber];
 
     const message = document.getElementById("booking-form-message");
     const submitButton = document.getElementById("submit-stand-booking");
-
-    if (!hold || new Date(hold.expiresAt).getTime() <= Date.now()) {
-      message.textContent = "Your hold has expired. Please select another stand.";
-      message.style.color = "red";
-      return;
-    }
 
     const organisation = document.getElementById("booking-organisation").value.trim();
     const contact = document.getElementById("booking-contact").value.trim();
@@ -393,7 +359,6 @@
           headers: headers({ "Content-Type": "application/json" }),
           body: JSON.stringify({
             p_stand_number: String(standNumber),
-            p_hold_token: hold.token,
             p_organisation_name: organisation,
             p_contact_name: contact,
             p_email: email,
@@ -410,8 +375,6 @@
           result.message || result.details || "Your booking could not be submitted."
         );
       }
-
-      delete activeHolds[standNumber];
 
       message.textContent =
         "Your booking request has been submitted successfully. SSA UK will review your request.";
@@ -437,6 +400,7 @@
     }
   }
 
+  // Create stand buttons on the floorplan
   function initialise() {
     const wrapper = document.getElementById("floorplan-wrapper");
     const overlay = document.getElementById("all-stands-overlay");
@@ -461,7 +425,31 @@
 
         button.addEventListener("click", function (event) {
           event.stopPropagation();
-          holdStand(stand, button);
+
+          if (!button.classList.contains("available")) return;
+
+          openBookingForm(stand.id);
+        });
+
+        // Show enlarged organisation name on booked stands
+        button.addEventListener("mouseenter", function () {
+          if (!button.classList.contains("booked")) return;
+
+          const organisationLabel = button.querySelector(
+            ".booking-stand-organisation"
+          );
+
+          if (organisationLabel) {
+            showBookedStandTooltip(
+              button,
+              stand.id,
+              organisationLabel.textContent
+            );
+          }
+        });
+
+        button.addEventListener("mouseleave", function () {
+          hideBookedStandTooltip();
         });
 
         buttons[stand.id] = button;
@@ -495,6 +483,7 @@
     return true;
   }
 
+  // Wait for the floorplan wrapper if the CMS loads it later
   if (!initialise()) {
     const observer = new MutationObserver(() => {
       if (initialise()) observer.disconnect();
