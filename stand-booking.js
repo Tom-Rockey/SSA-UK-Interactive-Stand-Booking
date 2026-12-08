@@ -1,3 +1,4 @@
+
 (function () {
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_FExLHMq3TzSW-l_ObxRpVA_PU-PIOin";
@@ -7,95 +8,91 @@
   const IMAGE_HEIGHT = 1944;
 
   // Stand positions: x/y = top-left, w/h = width and height
-  const stands = [
-    {id:"7",x:252.5,y:1822.5,w:60.7,h:41.0},
-    {id:"6",x:313.2,y:1822.5,w:60.7,h:41.0},
-    {id:"5",x:373.9,y:1822.5,w:60.7,h:41.0},
-    {id:"4",x:434.6,y:1822.5,w:60.7,h:41.0},
-    {id:"3",x:495.4,y:1822.5,w:60.7,h:41.0},
-    {id:"2",x:556.1,y:1822.5,w:60.7,h:41.0},
-    {id:"1",x:616.8,y:1822.5,w:60.7,h:41.0},
-    {id:"64",x:1154.5,y:1822.5,w:60.7,h:41.0},
-    {id:"63",x:1215.2,y:1822.5,w:60.7,h:41.0},
-    {id:"62",x:1275.9,y:1822.5,w:60.7,h:41.0},
-    {id:"61",x:1336.6,y:1822.5,w:60.7,h:41.0},
-    {id:"60",x:1397.4,y:1822.5,w:60.7,h:41.0},
-    {id:"59",x:1458.1,y:1822.5,w:60.7,h:41.0},
-    {id:"58",x:1518.8,y:1822.5,w:60.7,h:41.0},
-    {id:"25",x:124.5,y:689.0,w:40.5,h:60.7},
-    {id:"24",x:124.5,y:749.7,w:40.5,h:60.7},
-    {id:"23",x:124.5,y:810.4,w:40.5,h:60.7},
-    {id:"22",x:124.5,y:871.1,w:40.5,h:60.7},
-    {id:"21",x:124.5,y:931.8,w:40.5,h:60.7},
-    {id:"20",x:124.5,y:992.5,w:40.5,h:60.7},
-    {id:"19",x:124.5,y:1053.2,w:40.5,h:60.7},
-    {id:"18",x:124.5,y:1113.9,w:40.5,h:60.7},
-    {id:"17",x:124.5,y:1174.6,w:40.5,h:60.7},
-    {id:"16",x:124.5,y:1235.2,w:40.5,h:60.7},
-    {id:"15",x:124.5,y:1295.9,w:40.5,h:60.7},
-    {id:"14",x:124.5,y:1356.6,w:40.5,h:60.7},
-    {id:"13",x:124.5,y:1417.3,w:40.5,h:60.7},
-    {id:"12",x:124.5,y:1478.0,w:40.5,h:60.7},
-    {id:"11",x:124.5,y:1538.7,w:40.5,h:60.7},
-    {id:"10",x:124.5,y:1599.4,w:40.5,h:60.7},
-    {id:"9",x:124.5,y:1660.1,w:40.5,h:60.7},
-    {id:"8",x:124.5,y:1720.8,w:40.5,h:60.7},
-    {id:"26",x:818.0,y:1149.5,w:41.0,h:61.0},
-    {id:"27",x:818.0,y:1210.5,w:41.0,h:60.5},
-    {id:"28",x:818.0,y:1392.5,w:41.0,h:61.0},
-    {id:"29",x:818.0,y:1453.5,w:41.0,h:60.0},
-    {id:"30",x:818.0,y:1631.5,w:41.0,h:61.0},
-    {id:"31",x:818.0,y:1692.5,w:41.0,h:61.0},
-    {id:"32",x:818.0,y:1753.5,w:41.0,h:60.0},
-    {id:"33",x:923.5,y:1753.5,w:40.0,h:60.0},
-    {id:"34",x:923.5,y:1692.5,w:40.0,h:61.0},
-    {id:"35",x:923.5,y:1631.5,w:40.0,h:61.0},
-    {id:"36",x:923.5,y:1453.5,w:40.0,h:60.0},
-    {id:"37",x:923.5,y:1392.5,w:40.0,h:61.0},
-    {id:"38",x:923.5,y:1210.5,w:40.0,h:60.5},
-    {id:"39",x:923.5,y:1149.5,w:40.0,h:61.0},
-    {id:"40",x:923.5,y:967.5,w:40.0,h:61.0},
-    {id:"41",x:923.5,y:907.5,w:40.0,h:60.0},
-    {id:"42",x:923.5,y:846.5,w:40.0,h:61.0},
-    {id:"43",x:923.5,y:785.5,w:40.0,h:61.0},
-    {id:"44",x:1621.5,y:604.5,w:41.0,h:61.0},
-    {id:"45",x:1621.5,y:665.5,w:41.0,h:60.0},
-    {id:"46",x:1621.5,y:725.5,w:41.0,h:61.0},
-    {id:"47",x:1621.5,y:1003.5,w:41.0,h:60.0},
-    {id:"48",x:1621.5,y:1063.5,w:41.0,h:61.0},
-    {id:"49",x:1621.5,y:1124.5,w:41.0,h:61.0},
-    {id:"50",x:1621.5,y:1185.5,w:41.0,h:60.0},
-    {id:"51",x:1621.5,y:1245.5,w:41.0,h:61.0},
-    {id:"52",x:1621.5,y:1356.5,w:41.0,h:61.0},
-    {id:"53",x:1621.5,y:1417.5,w:41.0,h:60.0},
-    {id:"54",x:1621.5,y:1477.5,w:41.0,h:61.0},
-    {id:"55",x:1621.5,y:1538.5,w:41.0,h:61.0},
-    {id:"56",x:1621.5,y:1599.5,w:41.0,h:61.0},
-    {id:"57",x:1621.5,y:1660.5,w:41.0,h:60.0},
-
-    // C stands
-    // C1 removed as Paige mentioned
-    {id:"C3",x:273,y:636,w:48,h:121},
-    {id:"C5",x:270,y:923,w:50,h:121},
-    {id:"C4",x:478,y:831,w:49,h:122},
-    {id:"C6",x:447,y:1077,w:122,h:49},
-    {id:"C7",x:731,y:908,w:50,h:122},
-    {id:"C2",x:723,y:644,w:50,h:122},
-    {id:"C8",x:1256,y:585,w:49,h:121},
-    {id:"C9",x:1035,y:671,w:50,h:122},
-    {id:"C10",x:1466,y:619,w:50,h:122},
-    {id:"C11",x:1070,y:920,w:50,h:121},
-    {id:"C14",x:1359,y:1116,w:122,h:50},
-
-    // P stands
-    {id:"P1",x:280,y:1453,w:122,h:61},
-    {id:"P2",x:589,y:1394,w:122,h:59},
-    {id:"P3",x:527,y:1696,w:122,h:61},
-    {id:"P4",x:1085,y:1696,w:122,h:62},
-    {id:"P5",x:1379,y:1306,w:122,h:61},
-    {id:"P6",x:1379,y:1412,w:121,h:61},
-    {id:"P7",x:1365,y:1696,w:120,h:61}
-  ];
+const stands = [
+  {id:"7",x:252.5,y:1822.5,w:60.7,h:41.0},
+  {id:"6",x:313.2,y:1822.5,w:60.7,h:41.0},
+  {id:"5",x:373.9,y:1822.5,w:60.7,h:41.0},
+  {id:"4",x:434.6,y:1822.5,w:60.7,h:41.0},
+  {id:"3",x:495.4,y:1822.5,w:60.7,h:41.0},
+  {id:"2",x:556.1,y:1822.5,w:60.7,h:41.0},
+  {id:"1",x:616.8,y:1822.5,w:60.7,h:41.0},
+  {id:"64",x:1154.5,y:1822.5,w:60.7,h:41.0},
+  {id:"63",x:1215.2,y:1822.5,w:60.7,h:41.0},
+  {id:"62",x:1275.9,y:1822.5,w:60.7,h:41.0},
+  {id:"61",x:1336.6,y:1822.5,w:60.7,h:41.0},
+  {id:"60",x:1397.4,y:1822.5,w:60.7,h:41.0},
+  {id:"59",x:1458.1,y:1822.5,w:60.7,h:41.0},
+  {id:"58",x:1518.8,y:1822.5,w:60.7,h:41.0},
+  {id:"25",x:124.5,y:689.0,w:40.5,h:60.7},
+  {id:"24",x:124.5,y:749.7,w:40.5,h:60.7},
+  {id:"23",x:124.5,y:810.4,w:40.5,h:60.7},
+  {id:"22",x:124.5,y:871.1,w:40.5,h:60.7},
+  {id:"21",x:124.5,y:931.8,w:40.5,h:60.7},
+  {id:"20",x:124.5,y:992.5,w:40.5,h:60.7},
+  {id:"19",x:124.5,y:1053.2,w:40.5,h:60.7},
+  {id:"18",x:124.5,y:1113.9,w:40.5,h:60.7},
+  {id:"17",x:124.5,y:1174.6,w:40.5,h:60.7},
+  {id:"16",x:124.5,y:1235.2,w:40.5,h:60.7},
+  {id:"15",x:124.5,y:1295.9,w:40.5,h:60.7},
+  {id:"14",x:124.5,y:1356.6,w:40.5,h:60.7},
+  {id:"13",x:124.5,y:1417.3,w:40.5,h:60.7},
+  {id:"12",x:124.5,y:1478.0,w:40.5,h:60.7},
+  {id:"11",x:124.5,y:1538.7,w:40.5,h:60.7},
+  {id:"10",x:124.5,y:1599.4,w:40.5,h:60.7},
+  {id:"9",x:124.5,y:1660.1,w:40.5,h:60.7},
+  {id:"8",x:124.5,y:1720.8,w:40.5,h:60.7},
+  {id:"26",x:818.0,y:1149.5,w:41.0,h:61.0},
+  {id:"27",x:818.0,y:1210.5,w:41.0,h:60.5},
+  {id:"28",x:818.0,y:1392.5,w:41.0,h:61.0},
+  {id:"29",x:818.0,y:1453.5,w:41.0,h:60.0},
+  {id:"30",x:818.0,y:1631.5,w:41.0,h:61.0},
+  {id:"31",x:818.0,y:1692.5,w:41.0,h:61.0},
+  {id:"32",x:818.0,y:1753.5,w:41.0,h:60.0},
+  {id:"33",x:923.5,y:1753.5,w:40.0,h:60.0},
+  {id:"34",x:923.5,y:1692.5,w:40.0,h:61.0},
+  {id:"35",x:923.5,y:1631.5,w:40.0,h:61.0},
+  {id:"36",x:923.5,y:1453.5,w:40.0,h:60.0},
+  {id:"37",x:923.5,y:1392.5,w:40.0,h:61.0},
+  {id:"38",x:923.5,y:1210.5,w:40.0,h:60.5},
+  {id:"39",x:923.5,y:1149.5,w:40.0,h:61.0},
+  {id:"40",x:923.5,y:967.5,w:40.0,h:61.0},
+  {id:"41",x:923.5,y:907.5,w:40.0,h:60.0},
+  {id:"42",x:923.5,y:846.5,w:40.0,h:61.0},
+  {id:"43",x:923.5,y:785.5,w:40.0,h:61.0},
+  {id:"44",x:1621.5,y:604.5,w:41.0,h:61.0},
+  {id:"45",x:1621.5,y:665.5,w:41.0,h:60.0},
+  {id:"46",x:1621.5,y:725.5,w:41.0,h:61.0},
+  {id:"47",x:1621.5,y:1003.5,w:41.0,h:60.0},
+  {id:"48",x:1621.5,y:1063.5,w:41.0,h:61.0},
+  {id:"49",x:1621.5,y:1124.5,w:41.0,h:61.0},
+  {id:"50",x:1621.5,y:1185.5,w:41.0,h:60.0},
+  {id:"51",x:1621.5,y:1245.5,w:41.0,h:61.0},
+  {id:"52",x:1621.5,y:1356.5,w:41.0,h:61.0},
+  {id:"53",x:1621.5,y:1417.5,w:41.0,h:60.0},
+  {id:"54",x:1621.5,y:1477.5,w:41.0,h:61.0},
+  {id:"55",x:1621.5,y:1538.5,w:41.0,h:61.0},
+  {id:"56",x:1621.5,y:1599.5,w:41.0,h:61.0},
+  {id:"57",x:1621.5,y:1660.5,w:41.0,h:60.0},
+//Removed C1 stand as Paige mentioned
+  {id:"C3",x:273,y:636,w:48,h:121},
+  {id:"C5",x:270,y:923,w:50,h:121},
+  {id:"C4",x:478,y:831,w:49,h:122},
+  {id:"C6",x:447,y:1077,w:122,h:49},
+  {id:"C7",x:731,y:908,w:50,h:122},
+  {id:"C2",x:723,y:644,w:50,h:122},
+  {id:"C8",x:1256,y:585,w:49,h:121},
+  {id:"C9",x:1035,y:671,w:50,h:122},
+  {id:"C10",x:1466,y:619,w:50,h:122},
+  {id:"C11",x:1070,y:920,w:50,h:121},
+  {id:"C14",x:1359,y:1116,w:122,h:50},
+  {id:"P1",x:280,y:1453,w:122,h:61},
+  {id:"P2",x:589,y:1394,w:122,h:59},
+  {id:"P3",x:527,y:1696,w:122,h:61},
+  {id:"P4",x:1085,y:1696,w:122,h:62},
+  {id:"P5",x:1379,y:1306,w:122,h:61},
+  {id:"P6",x:1379,y:1412,w:121,h:61},
+  {id:"P7",x:1365,y:1696,w:120,h:61}
+];
 
   const buttons = {};
   const activeHolds = {};
@@ -104,9 +101,6 @@
   let selectedStand = null;
   let countdownTimer = null;
   let submitting = false;
-
-  // Booked stand hover popup
-  let bookedStandTooltip = null;
 
   function headers(extra) {
     return Object.assign({
@@ -121,78 +115,6 @@
     if (element) {
       element.textContent = text;
       element.style.color = colour || "#666";
-    }
-  }
-
-  // Create and display the enlarged booked stand popup
-  function showBookedStandTooltip(button, standNumber, organisation) {
-    if (!organisation) return;
-
-    if (!bookedStandTooltip) {
-      bookedStandTooltip = document.createElement("div");
-      bookedStandTooltip.id = "booked-stand-tooltip";
-
-      Object.assign(bookedStandTooltip.style, {
-        position: "fixed",
-        zIndex: "999999",
-        background: "#ffffff",
-        color: "#202938",
-        padding: "13px 18px",
-        borderRadius: "9px",
-        boxShadow: "0 5px 22px rgba(0,0,0,0.22)",
-        border: "1px solid #dce1e8",
-        fontSize: "17px",
-        fontWeight: "600",
-        lineHeight: "1.4",
-        textAlign: "center",
-        maxWidth: "280px",
-        width: "max-content",
-        pointerEvents: "none",
-        opacity: "0",
-        transform: "translate(-50%, 5px) scale(0.95)",
-        transition: "opacity 0.15s ease, transform 0.15s ease"
-      });
-
-      document.body.appendChild(bookedStandTooltip);
-    }
-
-    bookedStandTooltip.replaceChildren();
-
-    const standLabel = document.createElement("div");
-    standLabel.textContent = "Stand " + standNumber;
-
-    Object.assign(standLabel.style, {
-      fontSize: "12px",
-      fontWeight: "500",
-      color: "#737d8b",
-      marginBottom: "4px"
-    });
-
-    const organisationLabel = document.createElement("div");
-    organisationLabel.textContent = organisation;
-
-    bookedStandTooltip.appendChild(standLabel);
-    bookedStandTooltip.appendChild(organisationLabel);
-
-    const rect = button.getBoundingClientRect();
-
-    bookedStandTooltip.style.left =
-      (rect.left + rect.width / 2) + "px";
-
-    bookedStandTooltip.style.top =
-      Math.max(8, rect.top - 12) + "px";
-
-    bookedStandTooltip.style.transform =
-      "translate(-50%, -100%) scale(1)";
-
-    bookedStandTooltip.style.opacity = "1";
-  }
-
-  function hideBookedStandTooltip() {
-    if (bookedStandTooltip) {
-      bookedStandTooltip.style.opacity = "0";
-      bookedStandTooltip.style.transform =
-        "translate(-50%, -100%) scale(0.95)";
     }
   }
 
@@ -524,27 +446,6 @@
         button.addEventListener("click", function (event) {
           event.stopPropagation();
           holdStand(stand, button);
-        });
-
-        // Show enlarged organisation name on booked stands
-        button.addEventListener("mouseenter", function () {
-          if (!button.classList.contains("booked")) return;
-
-          const organisationLabel = button.querySelector(
-            ".booking-stand-organisation"
-          );
-
-          if (organisationLabel) {
-            showBookedStandTooltip(
-              button,
-              stand.id,
-              organisationLabel.textContent
-            );
-          }
-        });
-
-        button.addEventListener("mouseleave", function () {
-          hideBookedStandTooltip();
         });
 
         buttons[stand.id] = button;
