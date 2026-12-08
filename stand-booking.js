@@ -74,7 +74,8 @@
     {id:"56",x:1621.5,y:1599.5,w:41.0,h:61.0},
     {id:"57",x:1621.5,y:1660.5,w:41.0,h:60.0},
 
-    // Removed C1 stand as Paige mentioned
+    // C stands
+    // C1 removed as Paige mentioned
     {id:"C3",x:273,y:636,w:48,h:121},
     {id:"C5",x:270,y:923,w:50,h:121},
     {id:"C4",x:478,y:831,w:49,h:122},
@@ -86,6 +87,8 @@
     {id:"C10",x:1466,y:619,w:50,h:122},
     {id:"C11",x:1070,y:920,w:50,h:121},
     {id:"C14",x:1359,y:1116,w:122,h:50},
+
+    // P stands
     {id:"P1",x:280,y:1453,w:122,h:61},
     {id:"P2",x:589,y:1394,w:122,h:59},
     {id:"P3",x:527,y:1696,w:122,h:61},
@@ -101,6 +104,9 @@
   let selectedStand = null;
   let submitting = false;
 
+  // Booked stand hover popup
+  let bookedStandTooltip = null;
+
   function headers(extra) {
     return Object.assign({
       "apikey": PUBLISHABLE_KEY,
@@ -114,6 +120,78 @@
     if (element) {
       element.textContent = text;
       element.style.color = colour || "#666";
+    }
+  }
+
+  // Create and display the enlarged booked stand popup
+  function showBookedStandTooltip(button, standNumber, organisation) {
+    if (!organisation) return;
+
+    if (!bookedStandTooltip) {
+      bookedStandTooltip = document.createElement("div");
+      bookedStandTooltip.id = "booked-stand-tooltip";
+
+      Object.assign(bookedStandTooltip.style, {
+        position: "fixed",
+        zIndex: "999999",
+        background: "#ffffff",
+        color: "#202938",
+        padding: "13px 18px",
+        borderRadius: "9px",
+        boxShadow: "0 5px 22px rgba(0,0,0,0.22)",
+        border: "1px solid #dce1e8",
+        fontSize: "17px",
+        fontWeight: "600",
+        lineHeight: "1.4",
+        textAlign: "center",
+        maxWidth: "280px",
+        width: "max-content",
+        pointerEvents: "none",
+        opacity: "0",
+        transform: "translate(-50%, 5px) scale(0.95)",
+        transition: "opacity 0.15s ease, transform 0.15s ease"
+      });
+
+      document.body.appendChild(bookedStandTooltip);
+    }
+
+    bookedStandTooltip.replaceChildren();
+
+    const standLabel = document.createElement("div");
+    standLabel.textContent = "Stand " + standNumber;
+
+    Object.assign(standLabel.style, {
+      fontSize: "12px",
+      fontWeight: "500",
+      color: "#737d8b",
+      marginBottom: "4px"
+    });
+
+    const organisationLabel = document.createElement("div");
+    organisationLabel.textContent = organisation;
+
+    bookedStandTooltip.appendChild(standLabel);
+    bookedStandTooltip.appendChild(organisationLabel);
+
+    const rect = button.getBoundingClientRect();
+
+    bookedStandTooltip.style.left =
+      (rect.left + rect.width / 2) + "px";
+
+    bookedStandTooltip.style.top =
+      Math.max(8, rect.top - 12) + "px";
+
+    bookedStandTooltip.style.transform =
+      "translate(-50%, -100%) scale(1)";
+
+    bookedStandTooltip.style.opacity = "1";
+  }
+
+  function hideBookedStandTooltip() {
+    if (bookedStandTooltip) {
+      bookedStandTooltip.style.opacity = "0";
+      bookedStandTooltip.style.transform =
+        "translate(-50%, -100%) scale(0.95)";
     }
   }
 
@@ -318,6 +396,27 @@
           if (!button.classList.contains("available")) return;
 
           openBookingForm(stand.id);
+        });
+
+        // Show enlarged organisation name on booked stands
+        button.addEventListener("mouseenter", function () {
+          if (!button.classList.contains("booked")) return;
+
+          const organisationLabel = button.querySelector(
+            ".booking-stand-organisation"
+          );
+
+          if (organisationLabel) {
+            showBookedStandTooltip(
+              button,
+              stand.id,
+              organisationLabel.textContent
+            );
+          }
+        });
+
+        button.addEventListener("mouseleave", function () {
+          hideBookedStandTooltip();
         });
 
         buttons[stand.id] = button;
