@@ -27,7 +27,6 @@
 
       const counts = {
         available: 0,
-        held: 0,
         pending: 0,
         booked: 0
       };
@@ -41,7 +40,6 @@
       });
 
       document.getElementById("count-available").textContent = counts.available;
-      document.getElementById("count-held").textContent = counts.held;
       document.getElementById("count-pending").textContent = counts.pending;
       document.getElementById("count-booked").textContent = counts.booked;
 
