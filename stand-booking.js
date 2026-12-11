@@ -3,11 +3,9 @@
   const PROJECT_URL = "https://gzmtnkzosqpfcuwkxbvu.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_FExLHMq3TzSW-l_ObxRpVA_PU-PIOin";
 
-  // Dimensions of the floorplan used to measure the stand positions
   const IMAGE_WIDTH = 1829;
   const IMAGE_HEIGHT = 1944;
 
-  // Stand positions: x/y = top-left, w/h = width and height
   const stands = [
     {id:"7",x:252.5,y:1822.5,w:60.7,h:41.0},
     {id:"6",x:313.2,y:1822.5,w:60.7,h:41.0},
@@ -75,7 +73,6 @@
     {id:"57",x:1621.5,y:1660.5,w:41.0,h:60.0},
 
     // C stands
-    // C1 removed as Paige mentioned
     {id:"C3",x:273,y:636,w:48,h:121},
     {id:"C5",x:270,y:923,w:50,h:121},
     {id:"C4",x:478,y:831,w:49,h:122},
@@ -103,8 +100,6 @@
   let initialised = false;
   let selectedStand = null;
   let submitting = false;
-
-  // Booked stand hover popup
   let bookedStandTooltip = null;
 
   function headers(extra) {
@@ -123,7 +118,6 @@
     }
   }
 
-  // Create and display the enlarged booked stand popup
   function showBookedStandTooltip(button, standNumber, organisation) {
     if (!organisation) return;
 
@@ -195,7 +189,6 @@
     }
   }
 
-  // Load stand statuses from Supabase
   async function loadStandStatuses() {
     try {
       const response = await fetch(
@@ -261,7 +254,6 @@
     }
   }
 
-  // Open the booking form immediately when an available stand is selected
   function openBookingForm(standNumber) {
     selectedStand = standNumber;
 
@@ -299,7 +291,6 @@
     submitting = false;
   }
 
-  // Submit booking request directly without a temporary hold
   async function submitBooking(event) {
     event.preventDefault();
 
@@ -317,7 +308,6 @@
     const comments = document.getElementById("booking-comments").value.trim();
     const termsCheckbox = document.getElementById("booking-accept-terms");
 
-    // Enforce acceptance before attempting to submit
     if (!termsCheckbox || !termsCheckbox.checked) {
       message.textContent =
         "Please confirm that you have read and accepted the Exhibition Terms and Conditions.";
@@ -384,7 +374,6 @@
     }
   }
 
-  // Create stand buttons on the floorplan
   function initialise() {
     const wrapper = document.getElementById("floorplan-wrapper");
     const overlay = document.getElementById("all-stands-overlay");
@@ -415,7 +404,6 @@
           openBookingForm(stand.id);
         });
 
-        // Show enlarged organisation name on booked stands
         button.addEventListener("mouseenter", function () {
           if (!button.classList.contains("booked")) return;
 
@@ -456,21 +444,33 @@
         const termsLabel = document.createElement("label");
         termsLabel.htmlFor = "booking-accept-terms";
         termsLabel.style.cssText =
-          "display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;line-height:1.5;color:#263445;";
+          "display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:14px;line-height:1.5;color:#263445;";
 
         const termsCheckbox = document.createElement("input");
         termsCheckbox.type = "checkbox";
         termsCheckbox.id = "booking-accept-terms";
         termsCheckbox.name = "accepted_terms";
         termsCheckbox.required = true;
-        termsCheckbox.style.cssText =
-          "margin-top:3px;flex:0 0 auto;width:17px;height:17px;";
+
+        // Force checkbox visibility against conflicting website CSS
+        termsCheckbox.style.setProperty("display", "block", "important");
+        termsCheckbox.style.setProperty("visibility", "visible", "important");
+        termsCheckbox.style.setProperty("opacity", "1", "important");
+        termsCheckbox.style.setProperty("appearance", "auto", "important");
+        termsCheckbox.style.setProperty("-webkit-appearance", "checkbox", "important");
+        termsCheckbox.style.setProperty("position", "static", "important");
+        termsCheckbox.style.setProperty("width", "18px", "important");
+        termsCheckbox.style.setProperty("height", "18px", "important");
+        termsCheckbox.style.setProperty("min-width", "18px", "important");
+        termsCheckbox.style.setProperty("margin", "3px 0 0 0", "important");
+        termsCheckbox.style.setProperty("flex", "0 0 18px", "important");
+        termsCheckbox.style.setProperty("cursor", "pointer", "important");
 
         const termsText = document.createElement("span");
         termsText.append("I confirm that I have read and accept the ");
 
         const termsLink = document.createElement("a");
-        termsLink.href = "TERMS_AND_CONDITIONS_URL needed";
+        termsLink.href = "YOUR_TERMS_AND_CONDITIONS_URL";
         termsLink.target = "_blank";
         termsLink.rel = "noopener noreferrer";
         termsLink.textContent = "Exhibition Terms and Conditions";
@@ -514,7 +514,6 @@
     return true;
   }
 
-  // Wait for the floorplan wrapper if the CMS loads it later
   if (!initialise()) {
     const observer = new MutationObserver(() => {
       if (initialise()) observer.disconnect();
