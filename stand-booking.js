@@ -271,6 +271,10 @@
     const modal = document.getElementById("stand-booking-modal");
 
     form.reset();
+
+    const termsCheckbox = document.getElementById("booking-accept-terms");
+    if (termsCheckbox) termsCheckbox.checked = false;
+
     submitting = false;
     submitButton.disabled = false;
     submitButton.textContent = "Submit booking request";
@@ -311,6 +315,18 @@
     const email = document.getElementById("booking-email").value.trim();
     const phone = document.getElementById("booking-phone").value.trim();
     const comments = document.getElementById("booking-comments").value.trim();
+    const termsCheckbox = document.getElementById("booking-accept-terms");
+
+    // Enforce acceptance before attempting to submit
+    if (!termsCheckbox || !termsCheckbox.checked) {
+      message.textContent =
+        "Please confirm that you have read and accepted the Exhibition Terms and Conditions.";
+      message.style.color = "red";
+
+      if (termsCheckbox) termsCheckbox.focus();
+
+      return;
+    }
 
     submitting = true;
     submitButton.disabled = true;
@@ -330,7 +346,8 @@
             p_contact_name: contact,
             p_email: email,
             p_phone: phone,
-            p_comments: comments
+            p_comments: comments,
+            p_accepted_terms: true
           })
         }
       );
@@ -427,6 +444,53 @@
 
       const form = document.getElementById("stand-booking-form");
       const modal = document.getElementById("stand-booking-modal");
+      const submitButton = document.getElementById("submit-stand-booking");
+
+      // Add mandatory Exhibition Terms and Conditions acceptance
+      if (!document.getElementById("booking-terms-acceptance")) {
+        const termsContainer = document.createElement("div");
+        termsContainer.id = "booking-terms-acceptance";
+        termsContainer.style.cssText =
+          "margin:18px 0 14px;padding:14px 16px;background:#f7f9fc;border:1px solid #dce3ec;border-radius:8px;";
+
+        const termsLabel = document.createElement("label");
+        termsLabel.htmlFor = "booking-accept-terms";
+        termsLabel.style.cssText =
+          "display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px;line-height:1.5;color:#263445;";
+
+        const termsCheckbox = document.createElement("input");
+        termsCheckbox.type = "checkbox";
+        termsCheckbox.id = "booking-accept-terms";
+        termsCheckbox.name = "accepted_terms";
+        termsCheckbox.required = true;
+        termsCheckbox.style.cssText =
+          "margin-top:3px;flex:0 0 auto;width:17px;height:17px;";
+
+        const termsText = document.createElement("span");
+        termsText.append("I confirm that I have read and accept the ");
+
+        const termsLink = document.createElement("a");
+        termsLink.href = "TERMS_AND_CONDITIONS_URL needed";
+        termsLink.target = "_blank";
+        termsLink.rel = "noopener noreferrer";
+        termsLink.textContent = "Exhibition Terms and Conditions";
+        termsLink.style.cssText =
+          "color:#1769aa;text-decoration:underline;font-weight:600;";
+
+        termsText.appendChild(termsLink);
+        termsText.append(
+          ". I understand that this booking request is subject to approval by SSA UK."
+        );
+
+        termsLabel.append(termsCheckbox, termsText);
+        termsContainer.appendChild(termsLabel);
+
+        if (submitButton && submitButton.parentNode) {
+          submitButton.parentNode.insertBefore(termsContainer, submitButton);
+        } else {
+          form.appendChild(termsContainer);
+        }
+      }
 
       form.addEventListener("submit", submitBooking);
 
