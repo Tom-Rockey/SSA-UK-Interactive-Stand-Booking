@@ -470,7 +470,7 @@
         termsText.append("I confirm that I have read and accept the ");
 
         const termsLink = document.createElement("a");
-        termsLink.href = "YOUR_TERMS_AND_CONDITIONS_URL";
+        termsLink.href = "https://www.ssauk.com/asset/0670B29E%2D0A7D%2D4CDB%2DA854111140E8989A/";
         termsLink.target = "_blank";
         termsLink.rel = "noopener noreferrer";
         termsLink.textContent = "Exhibition Terms and Conditions";
